@@ -32,7 +32,6 @@ export default function TableInputs() {
   const [sortedData, setSortedData] = useState<number[][]>([]);
   const [showResult, setShowResult] = useState(false);
 
-  // Helper function to extract error message from Zod error
   const getErrorMessage = (error: unknown): string => {
     if (error && typeof error === "object" && "issues" in error) {
       const zodError = error as any;
@@ -45,20 +44,20 @@ export default function TableInputs() {
     return "فرمت عددی معتبر نیست";
   };
 
-  // Function to sort rows alternately (descending, ascending, descending, ...)
   const sortRowsAlternately = (matrix: number[][]): number[][] => {
     return matrix.map((row, index) => {
-      // Even indices (0, 2, 4, ...) sort descending
-      // Odd indices (1, 3, 5, ...) sort ascending
+      const originalRow = [...row];
+      let sortedRow: number[];
       if (index % 2 === 0) {
-        return [...row].sort((a, b) => b - a); // Descending
+        sortedRow = [...row].sort((a, b) => b - a); // Descending (0, 2, 4, ...)
       } else {
-        return [...row].sort((a, b) => a - b); // Ascending
+        sortedRow = [...row].sort((a, b) => a - b); // Ascending (1, 3, 5, ...)
       }
+
+      return sortedRow;
     });
   };
 
-  // Initialize table data when dimensions are available
   useEffect(() => {
     if (isInitialized && n && m) {
       const initialData: TableData = {};
@@ -76,23 +75,17 @@ export default function TableInputs() {
 
   const handleInputChange = (row: number, col: number, value: string) => {
     const key = `${row}-${col}`;
-
-    // Update the input value
     setTableData((prev) => ({
       ...prev,
       [key]: value,
     }));
-
-    // Validate the input
     try {
       tableCellSchema.parse(value);
-      // Clear error if validation passes
       setTableErrors((prev) => ({
         ...prev,
         [key]: "",
       }));
     } catch (error) {
-      // Set error if validation fails
       const errorMessage = getErrorMessage(error);
       setTableErrors((prev) => ({
         ...prev,
@@ -110,7 +103,6 @@ export default function TableInputs() {
     setIsSubmitting(true);
 
     try {
-      // Validate all inputs first
       const validationErrors: TableErrors = {};
       let hasErrors = false;
 
@@ -137,7 +129,6 @@ export default function TableInputs() {
         return;
       }
 
-      // Convert table data to 2D array with parsed numbers
       const matrix: number[][] = [];
       for (let i = 0; i < n; i++) {
         const row: number[] = [];
@@ -152,7 +143,6 @@ export default function TableInputs() {
 
       console.log("Table data:", matrix);
 
-      // Sort the matrix alternately
       const sortedMatrix = sortRowsAlternately(matrix);
       setSortedData(sortedMatrix);
       setShowResult(true);
@@ -231,7 +221,6 @@ export default function TableInputs() {
           </div>
         </div>
 
-        {/* Validation Summary */}
         {(() => {
           const errorCount = Object.values(tableErrors).filter(
             (error) => error !== ""
@@ -312,7 +301,6 @@ export default function TableInputs() {
         </div>
       </div>
 
-      {/* Result Table */}
       {showResult && sortedData.length > 0 && (
         <div className="mt-8">
           <ResultTable data={sortedData} n={n!} m={m!} />

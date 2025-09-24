@@ -31,9 +31,15 @@ export default function ResultTable({ data, n, m }: ResultTableProps) {
     >
       <div className="w-full space-y-4">
         <div className="flex justify-between items-center">
-          <h3 className="text-lg font-semibold">
-            جدول نتیجه (مرتب شده) ({n} × {m})
-          </h3>
+          <div className="flex flex-col gap-1">
+            <h3 className="text-lg font-semibold">
+              جدول نتیجه (مرتب شده) ({n} × {m})
+            </h3>
+            <p className="text-xs text-gray-500">
+              الگوی مرتب‌سازی: ردیف ۱ (نزولی) → ردیف ۲ (صعودی) → ردیف ۳ (نزولی)
+              → ...
+            </p>
+          </div>
         </div>
 
         <div className="border rounded-lg overflow-auto max-h-96 w-full">
@@ -53,21 +59,32 @@ export default function ResultTable({ data, n, m }: ResultTableProps) {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {data.map((row, rowIndex) => (
-                  <TableRow key={rowIndex}>
-                    <TableCell className="text-center font-medium">
-                      {rowIndex + 1}
-                    </TableCell>
-                    {row.map((cell, colIndex) => (
-                      <TableCell
-                        key={colIndex}
-                        className="text-center min-w-24 w-24 p-2"
-                      >
-                        {cell}
+                {data.map((row, rowIndex) => {
+                  const isDescending = rowIndex % 2 === 0;
+                  return (
+                    <TableRow
+                      key={rowIndex}
+                      className={isDescending ? "bg-blue-50" : "bg-green-50"}
+                    >
+                      <TableCell className="text-center font-medium">
+                        <div className="flex flex-col items-center gap-1">
+                          <span>{rowIndex + 1}</span>
+                          <span className="text-xs text-gray-500">
+                            {isDescending ? "↓ نزولی" : "↑ صعودی"}
+                          </span>
+                        </div>
                       </TableCell>
-                    ))}
-                  </TableRow>
-                ))}
+                      {row.map((cell, colIndex) => (
+                        <TableCell
+                          key={colIndex}
+                          className="text-center min-w-24 w-24 p-2"
+                        >
+                          {cell}
+                        </TableCell>
+                      ))}
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           </div>
