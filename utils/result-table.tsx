@@ -24,7 +24,7 @@ export default function ResultTable({ data, n, m }: ResultTableProps) {
   return (
     <ClientOnly
       fallback={
-        <div className="w-full p-6 text-center text-gray-500">
+        <div className="w-full p-6 text-center text-muted-foreground">
           <p>در حال پردازش نتایج...</p>
         </div>
       }
@@ -35,7 +35,7 @@ export default function ResultTable({ data, n, m }: ResultTableProps) {
             <h3 className="text-lg font-semibold">
               جدول نتیجه (مرتب شده) ({n} × {m})
             </h3>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-muted-foreground">
               الگوی مرتب‌سازی: ردیف ۱ (نزولی) → ردیف ۲ (صعودی) → ردیف ۳ (نزولی)
               → ...
             </p>
@@ -43,7 +43,7 @@ export default function ResultTable({ data, n, m }: ResultTableProps) {
         </div>
 
         <div className="border rounded-lg overflow-auto max-h-96 w-full">
-          <div className="min-w-full overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
+          <div className="min-w-full overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600 scrollbar-track-gray-100 dark:scrollbar-track-gray-800">
             <Table className="min-w-full">
               <TableHeader>
                 <TableRow>
@@ -64,12 +64,16 @@ export default function ResultTable({ data, n, m }: ResultTableProps) {
                   return (
                     <TableRow
                       key={rowIndex}
-                      className={isDescending ? "bg-blue-50" : "bg-green-50"}
+                      className={`${
+                        isDescending
+                          ? "bg-primary/5 dark:bg-primary/10 border-l-2 border-l-primary/30 dark:border-l-primary/50"
+                          : "bg-secondary/5 dark:bg-secondary/10 border-l-2 border-l-secondary/30 dark:border-l-secondary/50"
+                      } hover:bg-muted/50 dark:hover:bg-muted/20 transition-colors`}
                     >
                       <TableCell className="text-center font-medium">
                         <div className="flex flex-col items-center gap-1">
                           <span>{rowIndex + 1}</span>
-                          <span className="text-xs text-gray-500">
+                          <span className="text-xs text-muted-foreground">
                             {isDescending ? "↓ نزولی" : "↑ صعودی"}
                           </span>
                         </div>

@@ -70,6 +70,8 @@ export default function TableInputs() {
       }
       setTableData(initialData);
       setTableErrors(initialErrors);
+      setSortedData([]);
+      setShowResult(false);
     }
   }, [isInitialized, n, m]);
 
@@ -176,7 +178,7 @@ export default function TableInputs() {
 
   if (!isInitialized || !n || !m) {
     return (
-      <div className="w-full p-6 text-center text-gray-500">
+      <div className="w-full p-6 text-center text-muted-foreground">
         <p>ابتدا ابعاد آرایه را در فرم بالا تعیین کنید</p>
       </div>
     );
@@ -185,39 +187,52 @@ export default function TableInputs() {
   return (
     <ClientOnly
       fallback={
-        <div className="w-full p-6 text-center text-gray-500">
+        <div className="w-full p-6 text-center text-muted-foreground">
           <p>در حال بارگذاری جدول...</p>
         </div>
       }
     >
       <div className="w-full space-y-4">
-        <div className="flex justify-between items-center">
+        <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
           <div className="flex flex-col gap-1">
             <h3 className="text-lg font-semibold">
               جدول ورودی ({n} × {m})
             </h3>
             {m > 8 && (
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-muted-foreground">
                 💡 جدول بزرگ است - برای مشاهده تمام ستون‌ها به راست بکشید
               </p>
             )}
           </div>
-          <div className="flex gap-2">
-            <Button onClick={handleSubmit} disabled={isSubmitting} size="sm">
+          <div className="flex flex-col gap-2 sm:flex-row sm:gap-2">
+            <Button
+              onClick={handleSubmit}
+              disabled={isSubmitting}
+              size="sm"
+              className="w-full sm:w-auto"
+            >
               {isSubmitting ? "در حال ذخیره..." : "ذخیره و مرتب کردن"}
             </Button>
-            <Button onClick={clearTable} variant="outline" size="sm">
-              پاک کردن
-            </Button>
-            {showResult && (
+            <div className="flex gap-2">
               <Button
-                onClick={() => setShowResult(!showResult)}
-                variant="secondary"
+                onClick={clearTable}
+                variant="outline"
                 size="sm"
+                className="flex-1 sm:flex-none"
               >
-                {showResult ? "مخفی کردن نتیجه" : "نمایش نتیجه"}
+                پاک کردن
               </Button>
-            )}
+              {showResult && (
+                <Button
+                  onClick={() => setShowResult(!showResult)}
+                  variant="secondary"
+                  size="sm"
+                  className="flex-1 sm:flex-none"
+                >
+                  {showResult ? "مخفی کردن نتیجه" : "نمایش نتیجه"}
+                </Button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -269,6 +284,7 @@ export default function TableInputs() {
                         <TableCell key={colIndex} className="p-1 min-w-24 w-24">
                           <div className="flex flex-col gap-1">
                             <Input
+                              dir="ltr"
                               value={tableData[key] || ""}
                               onChange={(e) =>
                                 handleInputChange(

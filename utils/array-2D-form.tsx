@@ -13,8 +13,6 @@ export default function Array2DForm() {
 
   const { n, m, setDimensions, clearDimensions, isInitialized } =
     useArrayDimensionsStore();
-
-  // Initialize form with stored values
   useEffect(() => {
     if (isInitialized && n && m) {
       setFormData({ n: n.toString(), m: m.toString() });
@@ -23,7 +21,6 @@ export default function Array2DForm() {
 
   const handleInputChange = (field: "n" | "m", value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
-    // Clear error when user starts typing
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
@@ -50,11 +47,7 @@ export default function Array2DForm() {
 
     try {
       const validatedData = array2DSchema.parse(rawData);
-
-      // Save to Zustand store
       setDimensions(validatedData);
-
-      // Show success toast
       toast.success("ابعاد آرایه با موفقیت ثبت شد!", {
         description: `n = ${validatedData.n}, m = ${validatedData.m}`,
         duration: 4000,
