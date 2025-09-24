@@ -1,5 +1,5 @@
-import Array2DForm from "@/utils/array-2D-form";
-import TableInputs from "@/utils/table-inputs";
+import { Array2DForm } from "@/components/forms";
+import { TableInputs } from "@/components/table";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect";
 

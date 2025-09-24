@@ -30,9 +30,9 @@ export function ThemeToggle() {
 
   const getLabel = () => {
     if (theme === "system") {
-      return "System";
+      return "سیستم";
     }
-    return resolvedTheme === "dark" ? "Dark" : "Light";
+    return resolvedTheme === "dark" ? "تیره" : "روشن";
   };
 
   return (
@@ -63,7 +63,7 @@ export function ThemeSelect() {
         className="gap-2"
       >
         <Sun className="h-4 w-4" />
-        Light
+        روشن
       </Button>
       <Button
         variant={theme === "dark" ? "default" : "outline"}
@@ -72,7 +72,7 @@ export function ThemeSelect() {
         className="gap-2"
       >
         <Moon className="h-4 w-4" />
-        Dark
+        تیره
       </Button>
       <Button
         variant={theme === "system" ? "default" : "outline"}
@@ -81,7 +81,7 @@ export function ThemeSelect() {
         className="gap-2"
       >
         <Monitor className="h-4 w-4" />
-        System
+        سیستم
       </Button>
     </div>
   );
