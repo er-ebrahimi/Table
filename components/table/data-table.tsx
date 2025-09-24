@@ -18,7 +18,6 @@ interface DataTableProps {
   onCellChange: (row: number, col: number, value: string) => void;
 }
 
-// Single Responsibility Principle - only handles table rendering
 export function DataTable({
   data,
   errors,

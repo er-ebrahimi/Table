@@ -10,7 +10,6 @@ interface TableCellProps {
   onChange: (row: number, col: number, value: string) => void;
 }
 
-// Single Responsibility Principle - only handles individual cell rendering
 export function TableCell({
   rowIndex,
   colIndex,

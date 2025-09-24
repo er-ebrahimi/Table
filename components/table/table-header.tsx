@@ -11,7 +11,6 @@ interface TableHeaderProps {
   onToggleResult: () => void;
 }
 
-// Single Responsibility Principle - only handles table header UI
 export function TableHeader({
   n,
   m,

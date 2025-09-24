@@ -4,8 +4,6 @@ import { TableErrors } from "@/lib/types/table-types";
 interface ValidationErrorsProps {
   errors: TableErrors;
 }
-
-// Single Responsibility Principle - only handles validation error display
 export function ValidationErrors({ errors }: ValidationErrorsProps) {
   const errorCount = Object.values(errors).filter(
     (error) => error !== ""

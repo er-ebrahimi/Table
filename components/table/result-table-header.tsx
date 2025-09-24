@@ -6,7 +6,6 @@ interface ResultTableHeaderProps {
   sortingPattern: string;
 }
 
-// Single Responsibility Principle - only handles result table header display
 export function ResultTableHeader({
   n,
   m,

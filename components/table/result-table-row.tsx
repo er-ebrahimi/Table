@@ -6,9 +6,8 @@ interface ResultTableRowProps {
   rowIndex: number;
 }
 
-// Single Responsibility Principle - only handles individual result row rendering
 export function ResultTableRow({ row, rowIndex }: ResultTableRowProps) {
-  const isDescending = rowIndex % 2 === 0;
+  const isDescending = rowIndex % 2 === 1;
 
   return (
     <TableRow

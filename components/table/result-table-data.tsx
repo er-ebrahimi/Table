@@ -13,7 +13,6 @@ interface ResultTableDataProps {
   m: number;
 }
 
-// Single Responsibility Principle - only handles result table data rendering
 export function ResultTableData({ data, m }: ResultTableDataProps) {
   return (
     <div className="border rounded-lg overflow-auto max-h-96 w-full">

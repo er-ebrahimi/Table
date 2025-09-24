@@ -3,7 +3,6 @@ import { TableData, MatrixData, TableDimensions } from "../types/table-types";
 import { tableCellSchema } from "../validations";
 import { TableSortingStrategyFactory } from "./sorting-strategies";
 
-// Single Responsibility Principle - only handles data processing
 export class TableProcessor implements ITableProcessor {
   private sortingStrategy =
     TableSortingStrategyFactory.createStrategy("alternating");
@@ -32,7 +31,6 @@ export class TableProcessor implements ITableProcessor {
     return this.sortingStrategy.sort(matrix);
   }
 
-  // Dependency Inversion Principle - can change sorting strategy
   setSortingStrategy(strategyType: string): void {
     this.sortingStrategy =
       TableSortingStrategyFactory.createStrategy(strategyType);

@@ -12,7 +12,6 @@ interface ResultTableProps {
   sortingStrategy?: string;
 }
 
-// Single Responsibility Principle - only handles component composition and high-level logic
 export default function ResultTable({
   data,
   n,
@@ -40,7 +39,6 @@ export default function ResultTable({
     >
       <div className="w-full space-y-4">
         <ResultTableHeader n={n} m={m} sortingPattern={sortingPattern} />
-
         <ResultTableData data={data} m={m} />
       </div>
     </ClientOnly>

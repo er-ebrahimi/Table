@@ -8,7 +8,6 @@ import { TableHeader } from "./table-header";
 import { ValidationErrors } from "./validation-errors";
 import { DataTable } from "./data-table";
 
-// Single Responsibility Principle - only handles component composition and rendering
 export default function TableInputs() {
   const { n, m, isInitialized } = useArrayDimensionsStore();
   const {
