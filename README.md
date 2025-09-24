@@ -1,5 +1,50 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Project Requirements
+
+This project is the solution to the following technical challenge:
+
+**Requirements:**
+
+- Built using React and TypeScript
+- Use of any libraries is permitted with no restrictions
+- The program must be fully functional and executable
+- All terms and messages should be in Persian (UI language is Persian)
+- Forms must display proper error messages to users when errors occur
+- The program should have a good appearance as much as possible
+
+**Functionality:**
+
+1. **Array Dimensions Input**: At the beginning of the program, the dimensions of a two-dimensional array should be taken. For example, m and n dimensions of the array must be odd and greater than 2.
+
+2. **Table Input Form**: In the next form, we want a table with the given dimensions to be drawn and the array values to be taken from the user. The values must be numeric and have validation on them.
+
+3. **Alternating Sort & Display**: Then the rows should be sorted alternately ascending and descending, and the output should be displayed.
+
+**Example:**
+
+```
+Input (m=5, n=3):
+1   4   2   7   3
+40  30  10  70  80
+900 400 500 200 700
+
+Result:
+1   2   3   4   7    (ascending)
+80  70  40  30  10   (descending)
+200 400 500 700 900  (ascending)
+```
+
+## Architecture & Design Principles
+
+This project follows **SOLID principles** for clean code and well-structured folder management:
+
+- **S**ingle Responsibility Principle - Each class/component has one reason to change
+- **O**pen/Closed Principle - Open for extension, closed for modification
+- **L**iskov Substitution Principle - Derived classes must be substitutable for base classes
+- **I**nterface Segregation Principle - No client should depend on methods it doesn't use
+- **D**ependency Inversion Principle - Depend on abstractions, not concretions
+
 ## Getting Started
 
 First, run the development server:
@@ -18,19 +63,42 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Build for Production
 
-## Learn More
+To create a production build:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+# or
+yarn build
+# or
+pnpm build
+# or
+bun build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The build artifacts will be stored in the `.next/` directory. You can start the production server with:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm start
+# or
+yarn start
+# or
+pnpm start
+# or
+bun start
+```
 
-## Deploy on Vercel
+## Live Demo
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+🚀 **Live Application**: [https://table-sigma-cyan.vercel.app/](https://table-sigma-cyan.vercel.app/)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application is deployed and ready to use. You can interact with the table sorting functionality directly in your browser.
+
+## Features
+
+- **Dynamic Table Creation**: Create tables with custom dimensions (n × m)
+- **Smart Sorting**: Alternating ascending and descending row sorting
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Real-time Validation**: Input validation with user-friendly error messages
+- **Clean UI**: Modern, intuitive interface with dark/light theme support
